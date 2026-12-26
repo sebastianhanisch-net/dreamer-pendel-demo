@@ -58,6 +58,17 @@ dann **Wo die Annahmen enden**, **Annahmen und Grenzen** und die **Mathematische
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/ueben-im-kopf-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Ein Pendel soll aus dem Hängen nach oben geschwungen und dort gehalten werden. Ein Programm lernt aus echten Versuchen, wie das Pendel auf seine Züge antwortet. Diese Nachbildung nennt man Modell. Darin übt es: Es spielt Verläufe durch, ohne das Pendel anzufassen. Je länger ein gedachter Verlauf läuft, desto weiter kann er von der Wirklichkeit abweichen, weil kein Blick auf das echte Pendel ihn korrigiert. Geübt wird in kurzen Stücken. Die Demo zeigt, wie lange der gedachte Winkel nah am wahren bleibt, ob das Üben echte Schritte spart und was es an Rechenzeit kostet. Die Aufgabe ist klein: Auch eine von Hand geschriebene Steuerregel löst sie.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/ueben-im-kopf-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert Üben im Traum", expanded=True):
     st.markdown(
         f"""
@@ -225,6 +236,25 @@ Beim Lernen stammen die Zufallszahlen von PyTorch; auf einem anderen Rechner kö
     )
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/ueben-im-kopf-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind Beobachtungen $o_t$, Aktionen $a_t$ (eine von drei) und Belohnungen $r_t$ aus der wahren Welt. Gesucht ist eine Politik, die die Summe der Belohnungen groß macht, mit wenigen echten Schritten.
+
+| Symbol | Bedeutung |
+|---|---|
+| $o_t$ | Beobachtung $(\cos\theta_t,\ \sin\theta_t,\ \omega_t/8)$: Winkel und Drehgeschwindigkeit des Pendels |
+| $h_t$ | Gedächtnis (64 Zahlen) |
+| $z_t$ | verborgener Zustand: 8 Variablen zu je 8 Klassen |
+| $\hat o_t,\ \hat r_t$ | vorhergesagte Beobachtung und Belohnung |
+| $\pi_\psi(a\mid h,z)$ | Politik: welcher Zug bei welcher Lage |
+| $v_\xi(h,z)$ | Wert: wie gut eine Lage ist |
+| $\gamma,\ \lambda$ | Abzinsung 0,98 und Mischfaktor 0,95 |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/ueben-im-kopf-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Lesehilfe.** Gegeben: Beobachtungen $o_t$, Aktionen $a_t$ (eine von drei) und Belohnungen $r_t$ aus der wahren Welt. Gesucht: eine Politik, die die Summe der Belohnungen groß macht, mit wenigen echten Schritten.
